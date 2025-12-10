@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVORIX Tools - Generador QR</title>
+    <meta name="description"
+        content="Herramienta minimalista y eficiente para transformar cualquier texto o enlace en un código QR descargable.">
+    <!-- Links to existing styles (assumed) -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <header class="evorix-header">
+        <!-- Header content placeholder -->
+    </header>
+
+    <main class="evorix-main">
+
+        <!-- DASHBOARD SECTION WHERE MODULES LIVE -->
+        <section class="evorix-section dashboard-section qr-dashboard-entry">
+            <div class="evorix-container">
+                <div class="grid-dashboard">
+                    <!-- Other modules would go here -->
+
+                    <!-- 1) Tarjeta dentro de .grid-dashboard -->
+                    <div id="qr-generator-module" class="dash-module tools reveal delay-3">
+                        <div class="module-header">
+                            <h3>Generador de QR EVORIX</h3>
+                            <span class="status-dot active"></span>
+                        </div>
+
+                        <p class="module-description">
+                            Convierte cualquier link o texto en un código QR descargable en segundos.
+                        </p>
+
+                        <button class="module-cta" data-target="#qr-generator-section">
+                            Abrir generador
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 2) Nueva sección completa -->
+        <section id="qr-generator-section" class="evorix-section qr-generator-section reveal">
+            <div class="evorix-container">
+
+                <h2 class="section-title">Generador de QR EVORIX</h2>
+                <p class="section-subtitle">
+                    Pega un enlace o texto y genera un código QR listo para compartir.
+                </p>
+
+                <div class="qr-layout">
+
+                    <!-- Columna izquierda: Formulario -->
+                    <div class="qr-form-column">
+                        <label for="qr-input">Contenido a codificar</label>
+                        <textarea id="qr-input" placeholder="Escribe o pega aquí tu link o texto…"></textarea>
+
+                        <small class="qr-hint">
+                            Soporta texto plano y enlaces. Tu contenido se codifica tal cual.
+                        </small>
+
+                        <button id="qr-generate-btn" class="qr-generate-btn">
+                            Generar código QR
+                        </button>
+
+                        <p id="qr-error" class="qr-error">Por favor ingresa algún texto.</p>
+                    </div>
+
+                    <!-- Columna derecha: Vista previa -->
+                    <div class="qr-preview-column">
+                        <div id="qr-preview" class="qr-preview-box">
+                            <span class="qr-placeholder">Tu QR aparecerá aquí</span>
+                        </div>
+
+                        <button id="qr-download-btn" class="qr-download-btn disabled">
+                            Descargar PNG
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer placeholder -->
+    <footer class="evorix-footer">
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
