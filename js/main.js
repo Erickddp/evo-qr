@@ -107,21 +107,5 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // 6. SMOOTH SCROLL FROM MODULE CARD
-    if (qrModuleBtn) {
-        qrModuleBtn.addEventListener('click', (event) => {
-            event.preventDefault();
-            const targetSelector = qrModuleBtn.getAttribute('data-target') || '#qr-generator-section';
-            const target = document.querySelector(targetSelector);
 
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-                // Add focus animation
-                target.classList.add('qr-generator-section-active');
-                setTimeout(() => {
-                    target.classList.remove('qr-generator-section-active');
-                }, 1000);
-            }
-        });
-    }
 });

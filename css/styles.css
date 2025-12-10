@@ -300,58 +300,44 @@ a:hover {
   }
 }
 
-/* ===================== EVORIX QR ENTRY ===================== */
+/* ===================== EVORIX QR GENERATOR SECTION ===================== */
 
-/* Contenedor centralizado para la tarjeta de entrada */
-.qr-dashboard-entry .grid-dashboard {
+/* Centrado vertical en desktop */
+#qr-generator-section {
+  min-height: calc(100vh - 140px);
+  /* Altura aproximada descontando header/footer */
   display: flex;
-  justify-content: center;
   align-items: center;
-  flex-direction: column;
-  width: 100%;
-  min-height: 220px;
-}
-
-/* Tarjeta hero (módulo principal de entrada) */
-.qr-dashboard-entry #qr-generator-module {
-  max-width: 800px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 28px 32px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* Ajuste específico para el texto dentro del módulo hero */
-.qr-dashboard-entry #qr-generator-module .module-header {
   justify-content: center;
+}
+
+/* Ajustes del contenedor para ancho controlado */
+#qr-generator-section .evorix-container {
+  max-width: 1100px;
   width: 100%;
-  margin-bottom: 12px;
 }
 
-.qr-dashboard-entry #qr-generator-module h3 {
-  font-size: 1.4rem;
+/* Layout de dos columnas en desktop */
+.qr-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
 }
 
-.qr-dashboard-entry #qr-generator-module .module-description {
-  font-size: 1.05rem;
-  max-width: 600px;
-  margin-bottom: 24px;
+/* Estilo de columnas */
+.qr-form-column,
+.qr-preview-column {
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 20px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  padding: 24px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
-.qr-dashboard-entry #qr-generator-module .module-cta {
-  padding: 10px 24px;
-  font-size: 0.95rem;
-}
-
-/* Reducir separación excesiva entre tarjeta superior y generador */
-.qr-dashboard-entry {
-  padding-bottom: 10px;
-}
-
-/* ===================== ANIMACIÓN DE ENFOQUE ===================== */
+/* Animación de enfoque (aunque se removió el botón, puede ser útil si se rearma lógica futura) */
 .qr-generator-section-active {
   animation: qrFocusPulse 1s ease forwards;
 }
@@ -363,7 +349,7 @@ a:hover {
   }
 
   30% {
-    transform: scale(1.015);
+    transform: scale(1.01);
     box-shadow: 0 0 30px rgba(56, 189, 248, 0.15);
   }
 
@@ -373,15 +359,52 @@ a:hover {
   }
 }
 
-/* RESPONSIVE AJUSTES EXTRA */
+/* ===================== RESPONSIVE / MOBILE ===================== */
 @media (max-width: 768px) {
-  .qr-dashboard-entry #qr-generator-module {
-    padding: 24px;
-    align-items: center;
+
+  /* En móvil, no forzar altura mínima completa si estorba, 
+     pero mantener flex para centrado si el contenido es poco */
+  #qr-generator-section {
+    min-height: auto;
+    padding: 40px 0;
+    display: block;
+    /* Flujo normal en móvil */
+  }
+
+  .qr-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  /* Ajustes tipográficos */
+  .section-title {
+    font-size: 1.6rem;
     text-align: center;
   }
 
-  .qr-dashboard-entry #qr-generator-module h3 {
-    font-size: 1.2rem;
+  .section-subtitle {
+    font-size: 0.95rem;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Columnas compactas */
+  .qr-form-column,
+  .qr-preview-column {
+    padding: 18px;
+    margin: 0;
+  }
+
+  /* Input no tan alto */
+  #qr-input {
+    min-height: 120px;
+  }
+
+  /* Preview cuadrada más pequeña y centrada */
+  .qr-preview-box {
+    width: 230px;
+    height: 230px;
+    margin-inline: auto;
   }
 }
